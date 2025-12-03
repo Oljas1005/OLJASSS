@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+    <meta charset="UTF-8">
+    <title>Flex & Grid Тапсырмалар</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            padding: 30px;
+            background: #f7f7f7;
+            line-height: 1.5;
+        }
+
+        h2 {
+            margin-top: 50px;
+            color: #333;
+        }
+
+        /* -------------------- 1. Горизонталды меню -------------------- */
+        .menu {
+            display: flex;
+            justify-content: space-between;
+            background: white;
+            padding: 15px 20px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+        }
+        .menu a {
+            text-decoration: none;
+            font-weight: bold;
+            color: #333;
+        }
+
+        /* -------------------- 2. Тауар карточкалары -------------------- */
+        .cards {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+        .card {
+            flex: 1 1 30%;
+            background: white;
+            border-radius: 12px;
+            padding: 15px;
+            min-width: 200px;
+        }
+        .card img {
+            width: 100%;
+            border-radius: 10px;
+        }
+
+        /* -------------------- 3. Блокты ортасына қою -------------------- */
+        .center-box-wrapper {
+            height: 250px;
+            background: #e3e3ff;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            border-radius: 12px;
+        }
+        .center-box {
+            background: white;
+            padding: 20px 40px;
+            border-radius: 10px;
+            font-size: 20px;
+        }
+
+        /* -------------------- 4. Чат хабарламалары -------------------- */
+        .chat {
+            background: white;
+            padding: 20px;
+            border-radius: 12px;
+            width: 100%;
+            max-width: 500px;
+        }
+        .msg {
+            padding: 10px 15px;
+            border-radius: 10px;
+            margin-bottom: 10px;
+            max-width: 70%;
+        }
+        .left {
+            background: #ececec;
+            align-self: flex-start;
+        }
+        .right {
+            background: #c3e7ff;
+            align-self: flex-end;
+        }
+        .chat-wrapper {
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* -------------------- GRID -------------------- */
+
+        /* 1. 3×3 фотосетка */
+        .grid-photos {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 12px;
+        }
+        .grid-photos img {
+            width: 100%;
+            border-radius: 10px;
+        }
+
+        /* 2. Лэндинг Grid */
+        .layout {
+            display: grid;
+            grid-template-areas:
+                "header header"
+                "sidebar main"
+                "footer footer";
+            grid-template-columns: 250px 1fr;
+            gap: 15px;
+            margin-top: 20px;
+        }
+        .header { grid-area: header; padding: 15px; background: white; border-radius: 10px; }
+        .main   { grid-area: main; padding: 15px; background: white; border-radius: 10px; }
+        .sidebar{ grid-area: sidebar; padding: 15px; background: white; border-radius: 10px; }
+        .footer { grid-area: footer; padding: 15px; background: white; border-radius: 10px; }
+
+        /* 3. Профиль карточкасы */
+        .profile {
+            display: grid;
+            grid-template-columns: 150px 1fr;
+            gap: 20px;
+            background: white;
+            padding: 20px;
+            border-radius: 12px;
+            max-width: 500px;
+        }
+        .profile img {
+            width: 150px;
+            border-radius: 12px;
+        }
+
+        /* 4. Адаптивті карточкалар */
+        .adaptive-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+        }
+        .adaptive-card {
+            background: white;
+            padding: 15px;
+            border-radius: 12px;
+        }
+        .adaptive-card img {
+            width: 100%;
+            border-radius: 10px;
+        }
+
+    </style>
+</head>
+<body>
+
+    <h2>1. Горизонталды меню (Flex)</h2>
+    <div class="menu">
+        <a href="#">Басты бет</a>
+        <a href="#">Жаңалық</a>
+        <a href="#">Контакт</a>
+    </div>
+
+    <h2>2. Тауар карточкалары (Flex)</h2>
+    <div class="cards">
+        <div class="card">
+            <img src="https://avatars.mds.yandex.net/i?id=2806971323577cd5fc777dc4b2885e0d6425479e-10026303-images-thumbs&n=13" alt="Фото 1">
+            <p>Тауар сипаттамасы 1</p>
+        </div>
+        <div class="card">
+            <img src="https://avatars.mds.yandex.net/i?id=5b39c78743079723c11787a439c86beead8e019b-4798077-images-thumbs&n=13" alt="Фото 2">
+            <p>Тауар сипаттамасы 2</p>
+        </div>
+        <div class="card">
+            <img src="https://avatars.mds.yandex.net/i?id=505dd857700e22ffa73e48c9ee8fa07622c894ea-6220307-images-thumbs&n=13" alt="Фото 3">
+            <p>Тауар сипаттамасы 3</p>
+        </div>
+    </div>
+
+    <h2>3. Блокты экранның ортасына қою (Flex)</h2>
+    <div class="center-box-wrapper">
+        <div class="center-box">Орталық блок</div>
+    </div>
+
+    <h2>4. Чат хабарламалары (Flex)</h2>
+    <div class="chat-wrapper chat">
+        <div class="msg left">Салем! Қалайсың?</div>
+        <div class="msg right">Жақсы, өзің қалай?</div>
+        <div class="msg left">Мен де жақсы)</div>
+    </div>
+
+    <h2>CSS Grid — 1. 3×3 фотосетка</h2>
+    <div class="grid-photos">
+        <img src="https://avatars.mds.yandex.net/i?id=85a1eed6fac62a299c821efff2b67977b95e38b5-5231564-images-thumbs&n=13">
+        <img src="https://avatars.mds.yandex.net/i?id=bfb022bf2749b55557864f278c66a0510bd1fef2-4080597-images-thumbs&n=13">
+        <img src="https://avatars.mds.yandex.net/i?id=03900892f96bacf341374ec63c66b2c935352e75-2415930-images-thumbs&n=13">
+        <img src="https://avatars.mds.yandex.net/i?id=267e63de6619cccb48eab5e72702cfd69e08c223-4460401-images-thumbs&n=13">
+        <img src="https://avatars.mds.yandex.net/i?id=8ac16acc173443cff8ef05078790ea4cc228dc5c-3511438-images-thumbs&n=13">
+        <img src="https://avatars.mds.yandex.net/i?id=d54da070e19fbdc0f16f7458fd6a09b2b5adca13-12301937-images-thumbs&n=13">
+        <img src="https://avatars.mds.yandex.net/i?id=d53c3cc36546c6465f83b2e4021b4a3958db9ea7-5452154-images-thumbs&n=13">
+        <img src="https://avatars.mds.yandex.net/i?id=1af05f3d6defb163f088eeba2b2797d6385a8706-5220476-images-thumbs&n=13">
+        <img src="https://avatars.mds.yandex.net/i?id=1af05f3d6defb163f088eeba2b2797d6385a8706-5220476-images-thumbs&n=13">
+    </div>
+
+    <h2>CSS Grid — 2. Лэндинг макеті</h2>
+    <div class="layout">
+        <div class="header">Header</div>
+        <div class="sidebar">Sidebar</div>
+        <div class="main">Main Content</div>
+        <div class="footer">Footer</div>
+    </div>
+
+    <h2>CSS Grid — 3. Профиль карточкасы</h2>
+    <div class="profile">
+        <img src="https://avatars.mds.yandex.net/i?id=3574da48d9b45465185229af0314aa631bddee1e-5235287-images-thumbs&n=13" alt="Фото">
+        <div>
+            <h3>olzhas</h3>
+            <p>Бұл жерде профиль туралы ақпарат болады.</p>
+        </div>
+    </div>
+
+    <h2>CSS Grid — 4. Адаптивті карточкалар</h2>
+    <div class="adaptive-grid">
+        <div class="adaptive-card">
+            <img src="https://avatars.mds.yandex.net/i?id=54dab23e430cdefa3e2feddb56125cc3be853d87-5345266-images-thumbs&n=13">
+            <p>Карточка 1</p>
+        </div>
+        <div class="adaptive-card">
+            <img src="https://avatars.mds.yandex.net/i?id=67b8eae8a80fdcd82332e2469e15f56365a27725-5239137-images-thumbs&n=13">
+            <p>Карточка 2</p>
+        </div>
+        <div class="adaptive-card">
+            <img src="https://avatars.mds.yandex.net/i?id=3605ed644e305b987ceb7c4a259403dd2f640e65-5911686-images-thumbs&n=13">
+            <p>Карточка 3</p>
+        </div>
+        <div class="adaptive-card">
+            <img src="https://avatars.mds.yandex.net/i?id=af5f641a530aa675b9d1ca5a8087ea45a60a5b40-8255800-images-thumbs&n=13">
+            <p>Карточка 4</p>
+        </div>
+    </div>
+
+</body>
+</html>
